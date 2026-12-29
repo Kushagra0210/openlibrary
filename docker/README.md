@@ -271,15 +271,18 @@ To understand a bit more about what's going on here, there are docker networks c
 
 ## Useful Runtime Commands
 
+Use `fast_web` for the default development setup. If you run web.py separately with
+`OL_WEBPY_IN_PROCESS=false docker compose --profile webpy up`, use `web` to inspect that service.
+
 See Docker's docs for more: <https://docs.docker.com/compose/reference/overview>
 
 ```sh
-# Read a service's logs (replace `web` with service name)
-docker compose logs web # Show all logs (onetime)
-docker compose logs -f --tail=10 web # Show last 10 lines and follow
+# Read the application logs
+docker compose logs fast_web # Show all logs
+docker compose logs -f --tail=10 fast_web # Show last 10 lines and follow
 
 # Analyze a container
-docker compose exec web bash # Launch terminal in `web` service
+docker compose exec fast_web bash # Open a shell in the app container
 
 # Run tests
 docker compose run --rm home make test
@@ -299,7 +302,7 @@ docker compose run --rm home make test
 
 docker compose down && \
     docker compose -f compose.yaml -f compose.override.yaml -f compose.infogami-local.yaml up -d && \
-    docker compose logs -f --tail=10 web
+    docker compose logs -f --tail=10 fast_web
 
 # In your browser, navigate to http://localhost:8080
 
